@@ -1,0 +1,32 @@
+[0:00 — HOOK]
+Have you ever seen a brand's reputation tank overnight because one angry VIP customer was ignored? Customer support teams are drowning in noise, and critical complaints get lost in the flood. 
+
+[0:20 — WHAT IT IS]
+To solve this, I built the Brand Sentiment Agent using the Google Agent Development Kit (ADK). It's an intelligent, multi-agent AI system designed to instantly triage incoming feedback, cross-reference customer data, and flag critical issues for human review.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+In short: it's an automated, secure, and intelligent brand monitoring pipeline that ensures your most valuable customers never go unheard.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagramUpdated.png)
+Let's look under the hood at how the agents collaborate.
+First, every incoming message hits the Security Checkpoint node to ensure all PII is scrubbed and prompt injections are blocked.
+Next, the safe message goes to the Orchestrator Agent, the supervisor.
+The Orchestrator determines sentiment and urgency. If needed, it queries our local MCP Server to pull the customer's VIP status.
+Based on the analysis, the Orchestrator triggers our two brand new features: it can automatically draft an empathetic Automated Customer Response, and simultaneously Write to CRM (like Salesforce or HubSpot) to tag the account as a High Churn Risk!
+Finally, the workflow hits the Human Approval node, where execution pauses for a human to review the drafted email before it's sent.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see it in action. I'm going to paste an angry message containing a phone number: "I'm extremely angry! My order #12345 hasn't arrived in 3 weeks and your phone number 555-019-4921 keeps hanging up on me! Fix this now or I will post everywhere online."
+(pause)
+Notice what just happened. The security node instantly redacted the phone number. The AI then queried the MCP database and found out this is a VIP customer! It instantly wrote a 'High Churn Risk' tag to the CRM, drafted an automated customer response with a 20% discount code, and now the UI is pausing—asking me to explicitly type "approve" before actually sending the email to the customer! 
+(pause)
+If this was a happy customer, the Human-in-the-Loop node would have just auto-approved it. And if someone tried a prompt injection attack, the security node would have aborted the workflow entirely before it ever reached the AI.
+
+[3:00 — SECURITY & MCP]
+This architecture proves that AI can be secure. The custom Security Checkpoint guarantees GDPR compliance and blocks injection attacks, while the MCP Server lets our agents securely pull internal enterprise data without hallucinating.
+
+[3:30 — IMPACT / CLOSE]
+By deploying the Brand Sentiment Agent, companies can reduce response times for VIP complaints from hours to minutes, while keeping human operators in the loop for critical decisions. Thank you!
